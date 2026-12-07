@@ -1,0 +1,20 @@
+#pkTimerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px;margin-top:18px}.pkTimer{min-width:0;text-align:center}.pkDial{aspect-ratio:1;max-width:180px;margin:auto;border:3px solid var(--ring);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#050a0e;position:relative;padding:14px}.pkDial:before{content:'';position:absolute;inset:5px;border:2px dotted var(--ring);border-radius:50%;pointer-events:none;opacity:.65}.pkDial output{font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums;color:#f5f5f5}.pkName{font-size:12px;border-top:1px solid var(--ring);padding-top:7px;margin-top:5px;max-width:90%;overflow-wrap:anywhere}.pkControls{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:7px}.pkControls button{padding:7px;font-size:11px}.pkAlarm .pkDial{animation:pkFlash .8s alternate infinite}@keyframes pkFlash{to{background:#71312a}}.pkTimerDialog{background:#102634;color:#eaf4f8;border:1px solid #61ddc3;border-radius:16px;max-width:min(420px,95vw);padding:20px}.pkTimerDialog select{display:block;width:100%;padding:10px;margin:8px 0;background:#091c28;color:white}.pkTimeFields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pkTimerDialog::backdrop{background:#0009}#pkTimerStatus{color:#ffcb84;font-size:14px}@media print{#pkTimers{display:none!important}}@media(prefers-reduced-motion:reduce){.pkAlarm .pkDial{animation:none;background:#71312a}}
+.pkCardToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}.pkCardToggle:after{content:'▾';color:#61ddc3;flex:none}.pkCardToggle[aria-expanded=false]:after{content:'▸'}.pkCardToggle:focus-visible{outline:2px solid #61ddc3;outline-offset:4px}.card h2.pkClosed{margin-bottom:0}@media print{.pkCardToggle{display:block!important;color:black}.pkCardToggle:after{display:none}.pkCardBody[hidden]{display:block!important}}
+
+.pkClock{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:16px 0 0;padding:10px 16px;border:1px solid #365565;border-radius:12px;background:#091c28;color:#eaf4f8}.pkClock span{font-size:14px}.pkClock time{font-size:clamp(24px,4vw,36px);font-weight:600;font-variant-numeric:tabular-nums;color:#61ddc3;letter-spacing:1px}
+
+.pkClock{background:transparent;border:0;padding:0;margin:16px 0;}.pkDiveClock{position:relative;width:min(240px,100%);aspect-ratio:1;}.pkDiveFace{display:block;width:100%;height:100%;}.pkDiveClock time{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);font-size:clamp(12px, 3vw, 21px);line-height:1.2;padding:3px 6px;border:1px solid #54727d;border-radius:4px;background:#06151e;color:#a8f5e5;letter-spacing:1px;white-space:nowrap;pointer-events:none;}
+
+.pkDiveFace text{paint-order:stroke;stroke:#07151e;stroke-width:2px;stroke-linejoin:round}.pkDiveFace path[stroke="#a8f5e5"]{filter:drop-shadow(0 0 1px #000)}
+
+/* Zegar jako centralny element siatki liczników. */
+#pkTimerGrid{container-type:inline-size;display:block}
+#pkTimerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#pkTimers details{container-type:inline-size}
+#pkTimerGrid>.pkClock{grid-column:2;grid-row:3;align-self:start;margin:0;min-width:0;padding:0;display:flex;justify-content:center}
+#pkTimerGrid .pkDiveClock{width:min(180px,100%)}
+#pkTimerGrid .pkDiveClock time{font-size:clamp(10px,2.4cqi,17px)}
+@container (min-width: 820px){#pkTimerGrid{grid-template-columns:repeat(5,minmax(0,1fr))}#pkTimerGrid>.pkClock{grid-column:3;grid-row:2}}
+@container (min-width: 1200px){#pkTimerGrid{grid-template-columns:repeat(7,minmax(0,1fr))}#pkTimerGrid>.pkClock{grid-column:4;grid-row:1}}
+@container (max-width: 479px){#pkTimerGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pkTimerGrid>.pkClock{grid-column:1 / -1;grid-row:4}}
+@container (max-width: 280px){#pkTimerGrid{grid-template-columns:minmax(0,1fr)}#pkTimerGrid>.pkClock{grid-column:1;grid-row:7}}
