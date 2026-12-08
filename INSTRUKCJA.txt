@@ -1,0 +1,4 @@
+PK Deco 20 – LogBook
+Uruchom .command na Macu lub opublikuj dist na zaufanym HTTPS. Przed aktualizacją wykonaj kopię JSON LogBook. Dane profilu Powietrze uzupełniają się automatycznie w nowym formularzu; zapisane wpisy nie zmieniają się bez edycji. Przycisk Pobierz aktualne dane profilu umożliwia ręczne odświeżenie. Brak przystanku lub wyniku pozostawia puste pole. Nie testowano na fizycznym iPhonie.
+
+Profil Powietrze: pola profilu pobierają wartości nagłówka tabeli; nazwa wpisu używa rzeczywistych danych wejściowych. Starsze wpisy bez osobnych wartości rzeczywistych pokazują zapisane wartości.

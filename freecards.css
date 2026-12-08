@@ -1,1 +1,18 @@
 .pkFreeCard{position:relative;min-width:0}.pkDragHeader{cursor:grab;touch-action:none}.pkDragHeader button{cursor:grab}.pkResize{position:absolute;right:5px;top:5px;width:16px;height:16px;border-top:2px solid #61ddc3;border-right:2px solid #61ddc3;border-radius:0 4px 0 0;cursor:nesw-resize;touch-action:none;opacity:.65}.pkMoved,.pkSized{transform:translate(var(--pk-x,0px),var(--pk-y,0px))}.pkSized{overflow:auto;max-width:none!important}@media (pointer:coarse){.pkDragHeader,.pkResize{touch-action:auto!important}.pkResize{display:none}.pkFreeCard.pkMoved,.pkFreeCard.pkSized{transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;z-index:auto!important}}.pkDragging,.pkDragging *{user-select:none!important}.sheet-scroll:has(.pkMoved),.sheet-scroll:has(.pkSized){overflow:visible}.pkFreeCard:has(.pkClosed){height:auto!important}@media print{.pkResize{display:none}.pkFreeCard{transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;z-index:auto!important}}
+
+/* Mobile: one vertical scroll surface, no transformed card layers. */
+@media screen and (max-width: 900px) and (hover: none), screen and (pointer: coarse) {
+ html,body {overflow-x:clip; overflow-y:visible; height:auto; overscroll-behavior-y:auto;}
+ main {width:100%; min-width:0;}
+ .sheet-scroll,.sheet-scroll:has(.pkMoved),.sheet-scroll:has(.pkSized) {overflow:visible!important; -webkit-overflow-scrolling:auto; overscroll-behavior:auto;}
+ .sheet-top,.sheet-bottom,.air-profile-layout,.nx-profile-layout,.tmx-card .sheet-top {display:grid;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;width:100%;}
+ .sheet-top>*,.sheet-bottom>*,.air-profile-stack,.nx-profile-stack {min-width:0;max-width:100%;}
+ .card {min-width:0;max-width:100%;overflow-wrap:anywhere;}
+ .pkFreeCard {transform:none!important;width:auto!important;height:auto!important;z-index:auto!important;overflow:visible!important;}
+ .pkDragHeader {touch-action:auto!important;cursor:auto;}
+ .pkResize {display:none!important;}
+ .scroll,.source-grid {max-height:none;overflow-y:visible;}
+ #bellMetres table,#newBellMetres table {width:100%;max-width:100%;table-layout:fixed;}
+ #bellMetres td,#bellMetres th,#newBellMetres td,#newBellMetres th {white-space:normal;overflow-wrap:anywhere;}
+ .profile-summary {overflow-wrap:anywhere;}
+}
