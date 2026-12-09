@@ -12,7 +12,7 @@ function layoutSheets(){
  ids.forEach(id=>document.getElementById('diveInputs').append(document.getElementById(id)));
  const input=id=>`<span data-input="${id}"></span>`;
  const rows=[['Głębokość nurkowania [m]',input('F32'),''],['Czas nurkowania [min]',input('F33'),''],...(p?[[`<span class="profile-row-right">Profil ${f(p.depth)} m / ${f(p.time)} min</span>`,'','']]:[]),['Czas podniesienia na I przystanek [min]',p?f(p.ascent):'—',''],['Prędkość wynurzania [m/min]',p?`<span class="ascent-speed">${p.speed.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`:'—','']];
- if(p?.stops.some(x=>Number.isFinite(x.depth)&&x.depth>0&&x.raw!==null&&x.raw!==''&&x.raw!=='-'))rows.push(['','<span class="stop-heading">Głębokość przystanku [m]</span>','<span class="stop-heading">Czas [min]</span>']);
+ if(p?.stops.some(x=>Number.isFinite(x.depth)&&x.depth>0&&x.raw!==null&&x.raw!==''&&x.raw!=='-'))rows.push(['','<span class="stop-heading">Głębokość<br>przystanku [m]</span>','<span class="stop-heading">Czas [min]</span>']);
  for(let i=0;i<17;i++){const x=p?.stops[i];if(!x||!Number.isFinite(x.depth)||x.depth<=0||x.raw===null||x.raw===''||x.raw==='-')continue;rows.push([`${i+1}. przystanek [m]`,f(x.depth),x.raw])}
  document.getElementById('diveSheet').innerHTML=tab(['Parametr','Wartość',''],rows);
  const profileLabel=document.querySelector('#diveSheet .profile-row-right');if(profileLabel){const row=profileLabel.closest('tr');row.cells[0].colSpan=3;while(row.cells.length>1)row.deleteCell(1)}
